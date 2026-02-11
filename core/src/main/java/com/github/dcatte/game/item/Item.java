@@ -1,7 +1,11 @@
 package com.github.dcatte.game.item;
 
+import com.google.gson.annotations.Expose;
+
 public class Item {
+    @Expose
     private final String name;
+    @Expose(serialize = false, deserialize = false)
     private final ItemRarity rarity;
 
     public Item(String name, ItemRarity itemRarity) {

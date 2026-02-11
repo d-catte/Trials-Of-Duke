@@ -1,6 +1,7 @@
 package com.github.dcatte.game.item;
 
 import com.github.dcatte.game.item.reforge.Reforge;
+import com.github.dcatte.game.player.inventory.Inventory;
 
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -33,6 +34,36 @@ public class ItemStack {
 
     public void setCount(int count) {
         this.count = count;
+    }
+
+    public void decrement(Inventory inventory) {
+        this.count--;
+    }
+
+    /**
+     * Safely attempts to decrement items
+     * @param inventory Player's inventory
+     * @param by The amount to decrement
+     * @return True if the item decrement was successful, false if there weren't enough items present
+     */
+    public boolean decrement(Inventory inventory, int by) {
+        int newCount = this.count - by;
+        if (newCount < 0) {
+            return false;
+        } else if (newCount == 0) {
+            inventory.removeEntire(this);
+        } else {
+            this.count = newCount;
+        }
+        return true;
+    }
+
+    public void increment() {
+        this.count++;
+    }
+
+    public void increment(int by) {
+        this.count += by;
     }
 
     /**

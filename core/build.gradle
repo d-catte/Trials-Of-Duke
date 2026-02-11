@@ -8,6 +8,7 @@ dependencies {
   api "com.bladecoder.ink:blade-ink:$bladeInkVersion"
   api "com.github.payne911:PieMenu:$pieMenuVersion"
   api "space.earlygrey:shapedrawer:$shapeDrawerVersion"
+  api "com.google.code.gson:gson:$gsonVersion"
 
   if(enableGraalNative == 'true') {
     implementation "io.github.berstanio:gdx-svmhelper-annotations:$graalHelperVersion"
